@@ -79,10 +79,14 @@
       kdePackages.kate
       #  thunderbird
     ];
+    shell = pkgs.zsh;
   };
 
   # Install firefox.
   programs.firefox.enable = true;
+
+  programs.zsh.enable = true;
+  fonts.packages = [pkgs.nerd-fonts.meslo-lg];
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

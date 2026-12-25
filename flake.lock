@@ -3,11 +3,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1779235110,
-        "narHash": "sha256-yad7p3DV1rA8e/s1cqmcLoznUb0Hb9NpNS9hrbKXtaw=",
+        "lastModified": 1798205324,
+        "narHash": "sha256-gxkushZkIB0vphMEOJgvjGLTBuEG8RZBuw2MKERuhhw=",
         "owner": "legotardo",
         "repo": "dotfiles",
-        "rev": "f9d373a783ec093d07e695b8b22915bf9fb212c9",
+        "rev": "d31baba80324e10b7991643c0fe6443c8e72ab4a",
         "type": "github"
       },
       "original": {
