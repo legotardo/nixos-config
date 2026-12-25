@@ -100,6 +100,8 @@
       lua-language-server
       stylua
       alejandra
+      gcc
+      tree-sitter
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
       pkgs.vesktop
@@ -125,6 +127,7 @@
 
   xdg.configFile = {
     "nvim".source = "${dotfiles}/nvim/.config/nvim";
+    # "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Documents/Projects/dotfiles/nvim/.config/nvim";
   };
 
   home.file = {
