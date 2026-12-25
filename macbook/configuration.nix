@@ -1,10 +1,13 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./keyboard.nix
     ../common.nix
   ];
 
   hardware.asahi.enable = true;
+
+  boot.kernelParams = ["appledrm.show_notch=1"];
 
   boot.loader = {
     systemd-boot = {

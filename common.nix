@@ -2,7 +2,10 @@
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/Sao_Paulo";
-  i18n.defaultLocale = "en_US.UTF-8";
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocaleSettings.LC_CTYPE = "pt_BR.UTF-8";
+  };
   console.keyMap = "br-abnt2";
 
   services.xserver = {

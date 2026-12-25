@@ -81,20 +81,24 @@
     ];
   };
 
-  home.packages = with pkgs; [
-    vscode
-    ghostty
-    neovim
-    git
-    lazygit
-    wl-clipboard
-    wakatime-cli
-    unzip
-    nil
-    lua-language-server
-    stylua
-    alejandra
-  ];
+  home.packages = with pkgs;
+    [
+      vscode
+      ghostty
+      neovim
+      git
+      lazygit
+      wl-clipboard
+      wakatime-cli
+      unzip
+      nil
+      lua-language-server
+      stylua
+      alejandra
+    ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
+      pkgs.vesktop
+    ];
 
   services.flatpak = {
     enable = true;
@@ -120,5 +124,14 @@
 
   home.file = {
     ".p10k.zsh".source = "${dotfiles}/zsh/.p10k.zsh";
+  };
+
+  xdg.desktopEntries = lib.mkIf pkgs.stdenv.hostPlatform.isAarch64 {
+    spotify = {
+      name = "Spotify";
+      exec = "${lib.getExe (pkgs.chromium.override {enableWideVine = true;})} --app=https://open.spotify.com";
+      icon = "multimedia-audio-player";
+      categories = ["Audio" "Music" "Player"];
+    };
   };
 }
