@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ./keyboard.nix
+    ./display.nix
     ../common.nix
   ];
 
@@ -27,4 +28,19 @@
   zramSwap.enable = true;
 
   system.stateVersion = "26.11";
+
+  services.pipewire.extraConfig.pipewire."51-disable-suspend" = {
+    "node.rules" = [
+      {
+        matches = [
+          {"node.name" = "~audio_effect.*";}
+          {"node.name" = "~effect_output.*";}
+        ];
+        actions.update-props = {
+          "session.suspend-timeout-seconds" = 0;
+          "node.always-process" = true;
+        };
+      }
+    ];
+  };
 }

@@ -9,6 +9,11 @@
   home.homeDirectory = "/home/luiz";
   home.stateVersion = "26.11";
 
+  imports = [
+    ./theme.nix
+    ./shortcuts.nix
+  ];
+
   programs.bash = {
     enable = true;
   };
