@@ -24,11 +24,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1798238072,
-        "narHash": "sha256-QYeoMK2bptspViKNtXynoK9+8nEWAU8ExZNzJ+PE9mQ=",
+        "lastModified": 1798240155,
+        "narHash": "sha256-j8+WNON6gpxAAuRVgJjiQTrtEefpbdouPDyDy31PEJU=",
         "owner": "legotardo",
         "repo": "dotfiles",
-        "rev": "b518732c5c13b9929fa4eaa5eb73d16d6d3ccc2e",
+        "rev": "978384eb1f4ac5905ddc86e6d914602ee783463b",
         "type": "github"
       },
       "original": {
