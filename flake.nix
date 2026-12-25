@@ -8,25 +8,31 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dotfiles = {
-	url = "github:legotardo/dotfiles";
-	flake = false;
+      url = "github:legotardo/dotfiles";
+      flake = false;
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, dotfiles, ... } @ inputs: {
+  outputs = {
+    self,
+    nixpkgs,
+    home-manager,
+    dotfiles,
+    ...
+  } @ inputs: {
     nixosConfigurations.qemu = nixpkgs.lib.nixosSystem {
-      modules = [ 
-      	./qemu/configuration.nix
-	 home-manager.nixosModules.default
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-	      backupFileExtension = "backup";
-              extraSpecialArgs = { inherit dotfiles; }; 
-	      users.luiz = ./home.nix;
-            };
-          }
+      modules = [
+        ./qemu/configuration.nix
+        home-manager.nixosModules.default
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "backup";
+            extraSpecialArgs = {inherit dotfiles;};
+            users.luiz = ./home.nix;
+          };
+        }
       ];
     };
   };
