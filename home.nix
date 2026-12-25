@@ -31,6 +31,10 @@
         identityFile = "~/.ssh/id_ed25519";
         addKeysToAgent = "yes";
       };
+      "debian" = {
+        hostname = "192.168.100.100";
+        user = "dogs";
+      };
     };
   };
 
@@ -50,6 +54,14 @@
     oh-my-zsh = {
       enable = true;
       plugins = ["git"];
+    };
+
+    shellAliases = {
+      work = "ssh luiz@debian";
+      work-tunnel = "ssh -N -D 1080 debian";
+      projects = "cd ~/Documents/Projects";
+      dotfiles = "cd ~/Documents/Projects/dotfiles";
+      nixos = "cd ~/Documents/Projects/nixos";
     };
 
     initContent = lib.mkMerge [
