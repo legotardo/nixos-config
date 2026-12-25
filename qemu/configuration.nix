@@ -162,4 +162,6 @@
       PermitRootLogin = "no";
     };
   };
+
+  services.flatpak.enable = true;
 }

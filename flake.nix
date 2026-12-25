@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,6 +19,7 @@
     nixpkgs,
     home-manager,
     dotfiles,
+    nix-flatpak,
     ...
   } @ inputs: {
     nixosConfigurations.qemu = nixpkgs.lib.nixosSystem {
@@ -31,6 +33,7 @@
             backupFileExtension = "backup";
             extraSpecialArgs = {inherit dotfiles;};
             users.luiz = ./home.nix;
+            sharedModules = [nix-flatpak.homeManagerModules.nix-flatpak];
           };
         }
       ];

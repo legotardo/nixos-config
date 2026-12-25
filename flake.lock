@@ -3,11 +3,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1798205324,
-        "narHash": "sha256-gxkushZkIB0vphMEOJgvjGLTBuEG8RZBuw2MKERuhhw=",
+        "lastModified": 1798206714,
+        "narHash": "sha256-5qJW47F7s/jJjrSKc0zCq9rSXbAMe0Qgnme6odhOnKA=",
         "owner": "legotardo",
         "repo": "dotfiles",
-        "rev": "d31baba80324e10b7991643c0fe6443c8e72ab4a",
+        "rev": "ddd5bc584380f2e0342ca31eb7c70e16287c89cc",
         "type": "github"
       },
       "original": {
@@ -37,6 +37,22 @@
         "type": "github"
       }
     },
+    "nix-flatpak": {
+      "locked": {
+        "lastModified": 1790428548,
+        "narHash": "sha256-OsZ/I7v3ArCrk0XOUvkiU1dFtGtE1qZTHRGjvBXIKUU=",
+        "owner": "gmodena",
+        "repo": "nix-flatpak",
+        "rev": "f1f045fc8b35ff59f88982c1752d3f3a42ca6a61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gmodena",
+        "ref": "latest",
+        "repo": "nix-flatpak",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798010545,
@@ -54,6 +70,7 @@
       "inputs": {
         "dotfiles": "dotfiles",
         "home-manager": "home-manager",
+        "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs"
       }
     }

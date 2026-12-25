@@ -19,6 +19,7 @@
       user.name = "Luiz E.";
       user.email = "legotardo01@gmail.com";
     };
+    ignores = [".direnv/"];
   };
 
   programs.ssh = {
@@ -50,6 +51,8 @@
     enable = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
+
+    dotDir = config.home.homeDirectory;
 
     oh-my-zsh = {
       enable = true;
@@ -84,22 +87,38 @@
     neovim
     git
     lazygit
-    xclip
+    wl-clipboard
     wakatime-cli
     unzip
     nil
     lua-language-server
     stylua
     alejandra
-    # vscode-langservers-extracted
-    # tailwindcss-language-server
   ];
+
+  services.flatpak = {
+    enable = true;
+    packages = [
+      {
+        appId = "com.spotify.Client";
+        origin = "flathub";
+      }
+      {
+        appId = "com.discordapp.Discord";
+        origin = "flathub";
+      }
+    ];
+    update.auto = {
+      enable = true;
+      onCalendar = "weekly";
+    };
+  };
 
   xdg.configFile = {
     "nvim".source = "${dotfiles}/nvim/.config/nvim";
   };
 
   home.file = {
-    ".zshrc".source = "${dotfiles}/zsh/.zshrc";
+    ".p10k.zsh".source = "${dotfiles}/zsh/.p10k.zsh";
   };
 }
