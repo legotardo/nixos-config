@@ -98,7 +98,7 @@
 
   services.flatpak = {
     enable = true;
-    packages = [
+    packages = lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
       {
         appId = "com.spotify.Client";
         origin = "flathub";
