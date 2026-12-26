@@ -43,4 +43,12 @@
       }
     ];
   };
+
+  services.pipewire.extraConfig.pipewire."99-quantum" = {
+    "context.properties" = {
+      "default.clock.quantum" = 2048;
+      "default.clock.min-quantum" = 2048;
+      "default.clock.max-quantum" = 2048;
+    };
+  };
 }

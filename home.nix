@@ -86,10 +86,18 @@
     ];
   };
 
+  programs.ghostty = {
+    enable = true;
+    settings = {
+      background-opacity = 0.6;
+      background-blur = 20;
+      unfocused-split-opacity = 0.6;
+    };
+  };
+
   home.packages = with pkgs;
     [
       vscode
-      ghostty
       neovim
       git
       lazygit
