@@ -102,7 +102,6 @@
       git
       lazygit
       wl-clipboard
-      wakatime-cli
       unzip
       nil
       lua-language-server
@@ -110,6 +109,7 @@
       alejandra
       gcc
       tree-sitter
+      ripgrep
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
       pkgs.vesktop
