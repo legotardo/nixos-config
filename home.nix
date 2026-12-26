@@ -110,6 +110,7 @@
       gcc
       tree-sitter
       ripgrep
+      obsidian
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
       pkgs.vesktop
