@@ -6,6 +6,8 @@
     ../common.nix
   ];
 
+  home-manager.users.luiz.imports = [./gestures.nix];
+
   hardware.asahi.enable = true;
 
   boot.kernelParams = ["appledrm.show_notch=1"];
