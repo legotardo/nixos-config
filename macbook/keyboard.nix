@@ -5,6 +5,19 @@
   };
   console.keyMap = lib.mkForce "us";
 
+  home-manager.users.luiz = {
+    lib,
+    pkgs,
+    ...
+  }: {
+    home.activation.plasmaKeyboard = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      kwrite=${pkgs.kdePackages.kconfig}/bin/kwriteconfig6
+      run $kwrite --file kxkbrc --group Layout --key Use --type bool true
+      run $kwrite --file kxkbrc --group Layout --key LayoutList us
+      run $kwrite --file kxkbrc --group Layout --key VariantList mac
+    '';
+  };
+
   services.keyd = {
     enable = true;
     keyboards.default = {

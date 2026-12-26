@@ -59,6 +59,14 @@
 
     dotDir = config.home.homeDirectory;
 
+    plugins = [
+      {
+        name = "nix-shell";
+        src = pkgs.zsh-nix-shell;
+        file = "share/zsh/plugins/zsh-nix-shell/nix-shell.plugin.zsh";
+      }
+    ];
+
     oh-my-zsh = {
       enable = true;
       plugins = ["git"];

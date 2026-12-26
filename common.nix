@@ -19,6 +19,8 @@
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
+  environment.sessionVariables.GTK_IM_MODULE = "simple";
+
   services.printing.enable = true;
 
   services.pulseaudio.enable = false;
